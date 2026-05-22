@@ -51,8 +51,6 @@ const schemaInfo = {
   _id: "57231f1b30e4351f4e9f4bf6",
 };
 
-// Create init users.
-
 const im = {
   _id: "57231f1a30e4351f4e9f4bd7",
   first_name: "Ian",

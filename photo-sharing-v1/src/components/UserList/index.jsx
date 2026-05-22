@@ -11,37 +11,36 @@ import { Link } from "react-router-dom";
 import "./styles.css";
 import fetchModel from "../../lib/fetchModelData";
 
-/**
- * Define UserList, a React component of Project 4.
- */
-function UserList () {
-    const [users, setUsers] = useState([]);
+function UserList() {
+  const [users, setUsers] = useState([]);
 
-    useEffect(() => {
-        fetchModel("/user/list").then((data) => {
-            setUsers(data);
-        }).catch((err) => {
-            console.error("Error fetching user list:", err);
-        });
-    }, []);
+  useEffect(() => {
+    fetchModel("http://localhost:3000/api/user/list")
+      .then((data) => {
+        setUsers(data);
+      })
+      .catch((err) => {
+        console.error("Error fetching user list:", err);
+      });
+  }, []);
 
-    return (
-      <div>
-        <Typography variant="body1">
-          Users List
-        </Typography>
-        <List component="nav">
-          {users.map((item) => (
-            <React.Fragment key={item._id}>
-              <ListItem button component={Link} to={`/users/${item._id}`}>
-                <ListItemText primary={`${item.first_name} ${item.last_name}`}/>
-              </ListItem>
-              <Divider />
-            </React.Fragment>
-          ))}
-        </List>
-      </div>
-    );
+  return (
+    <div>
+      <Typography variant="body1">
+        Users List
+      </Typography>
+      <List component="nav">
+        {users.map((item) => (
+          <React.Fragment key={item._id}>
+            <ListItem button component={Link} to={`/users/${item._id}`}>
+              <ListItemText primary={`${item.first_name} ${item.last_name}`} />
+            </ListItem>
+            <Divider />
+          </React.Fragment>
+        ))}
+      </List>
+    </div>
+  );
 }
 
 export default UserList;
