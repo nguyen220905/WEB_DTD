@@ -25,7 +25,7 @@ function LoginRegister({ onLogin }) {
     const handleLogin = async () => {
         try {
             setLoginError("");
-            const response = await fetch("http://localhost:3000/api/admin/login", {
+            const response = await fetch("http://localhost:8081/api/admin/login", {
                 method: "POST",
                 credentials: "include",
                 headers: { "Content-Type": "application/json" },
@@ -65,7 +65,7 @@ function LoginRegister({ onLogin }) {
                 return;
             }
 
-            const response = await fetch("http://localhost:3000/api/user", {
+            const response = await fetch("http://localhost:8081/api/user", {
                 method: "POST",
                 credentials: "include",
                 headers: { "Content-Type": "application/json" },

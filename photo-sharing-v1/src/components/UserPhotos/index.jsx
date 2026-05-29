@@ -11,7 +11,7 @@ function UserPhotos() {
   const [commentTexts, setCommentTexts] = useState({});
 
   const loadPhotos = () => {
-    fetchModel(`http://localhost:3000/api/photo/photosOfUser/${userId}`)
+    fetchModel(`http://localhost:8081/api/photo/photosOfUser/${userId}`)
       .then((data) => {
         setPhotos(data);
       })
@@ -30,7 +30,7 @@ function UserPhotos() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/api/photo/commentsOfPhoto/${photoId}`,
+        `http://localhost:8081/api/photo/commentsOfPhoto/${photoId}`,
         {
           method: "POST",
           credentials: "include",
@@ -59,7 +59,7 @@ function UserPhotos() {
       {photos.map((photo) => (
         <div key={photo._id} style={{ marginBottom: "24px" }}>
           <img
-            src={`http://localhost:3000/images/${photo.file_name}`}
+            src={`http://localhost:8081/images/${photo.file_name}`}
             alt={photo.file_name}
             style={{ maxWidth: "100%", height: "auto" }}
           />

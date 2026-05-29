@@ -18,7 +18,7 @@ function TopBar({ loggedInUser, onLogout }) {
 
     if (userMatch) {
       const userId = userMatch[1];
-      fetchModel(`http://localhost:3000/api/user/${userId}`)
+      fetchModel(`http://localhost:8081/api/user/${userId}`)
         .then((user) =>
           setContextInfo(`${user.first_name} ${user.last_name}`)
         )
@@ -28,7 +28,7 @@ function TopBar({ loggedInUser, onLogout }) {
         });
     } else if (photosMatch) {
       const userId = photosMatch[1];
-      fetchModel(`http://localhost:3000/api/user/${userId}`)
+      fetchModel(`http://localhost:8081/api/user/${userId}`)
         .then((user) =>
           setContextInfo(`Photos of ${user.first_name} ${user.last_name}`)
         )
@@ -44,7 +44,7 @@ function TopBar({ loggedInUser, onLogout }) {
   // Xử lý Logout
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:3000/api/admin/logout", {
+      await fetch("http://localhost:8081/api/admin/logout", {
         method: "POST",
         credentials: "include",
       });
@@ -64,7 +64,7 @@ function TopBar({ loggedInUser, onLogout }) {
     formData.append("photo", file);
 
     try {
-      const response = await fetch("http://localhost:3000/api/photo/new", {
+      const response = await fetch("http://localhost:8081/api/photo/new", {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -88,7 +88,7 @@ function TopBar({ loggedInUser, onLogout }) {
       <Toolbar>
         <Grid container justifyContent="space-between" alignItems="center">
           <Typography variant="h5" color="inherit">
-            Duy Anh
+            NGUYÊN
           </Typography>
 
           <Typography variant="h6" color="inherit">
